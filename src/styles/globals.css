@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Premium. Todos os valores são HSL "H S% L%" (formato do shadcn/ui). */
+    --background: 216 28% 7%;          /* grafite profundo  #0D1117 */
+    --foreground: 219 41% 93%;         /* texto             #E7ECF5 */
+    --card: 220 51% 15%;               /* azul-marinho      #13203A */
+    --card-elevated: 220 50% 20%;      /* marinho elevado   #1A2B4D */
+    --muted-foreground: 219 21% 63%;   /* texto secundário  #8D9BB5 */
+    --border: 219 40% 22%;             /* bordas            #22324F */
+    --primary: 218 100% 59%;           /* azul elétrico     #2F7BFF (ícones, destaques) */
+    --primary-text: 217 100% 71%;      /* azul claro para TEXTO pequeno (contraste AA) */
+    --primary-solid: 221 83% 53%;      /* azul p/ fundos com texto branco #2563EB */
+    --primary-foreground: 0 0% 100%;
+    --ring: 218 100% 66%;
+    --success: 142 71% 45%;            /* verde (pago)      #22C55E */
+    --danger: 2 84% 68%;               /* coral (atrasado)  #F2706B */
+    --radius: 1rem;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* 16px evita o zoom automático do iOS ao focar um campo. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Áreas seguras (notch, barra do iPhone). */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .dock-pad {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  }
+  .fab-offset {
+    bottom: calc(max(0.75rem, env(safe-area-inset-bottom, 0px)) + 5rem);
+  }
+  .pb-dock {
+    padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+  }
+  .no-callout {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
